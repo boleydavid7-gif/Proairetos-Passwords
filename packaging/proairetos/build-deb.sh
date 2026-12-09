@@ -11,7 +11,7 @@ cmake -S "$root" -B "$build" -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL
 cmake --build "$build" --parallel "${JOBS:-2}"
 # Fail closed if an upstream unit test fails; use an isolated HOME and config.
 mkdir -p "$stage/test-home"
-HOME="$stage/test-home" XDG_CONFIG_HOME="$stage/test-home/config" XDG_STATE_HOME="$stage/test-home/state" XDG_CACHE_HOME="$stage/test-home/cache" xvfb-run -a ctest --test-dir "$build" --output-on-failure
+env -u WAYLAND_DISPLAY -u WAYLAND_SOCKET LANG=C.UTF-8 LC_ALL=C.UTF-8 QT_QPA_PLATFORM=xcb HOME="$stage/test-home" XDG_CONFIG_HOME="$stage/test-home/config" XDG_STATE_HOME="$stage/test-home/state" XDG_CACHE_HOME="$stage/test-home/cache" xvfb-run -a ctest --test-dir "$build" --output-on-failure
 pkg="$stage/package"
 DESTDIR="$pkg" cmake --install "$build"
 install -d "$pkg/usr/bin" "$pkg/usr/share/applications" "$pkg/usr/share/icons/hicolor/scalable/apps" "$pkg/DEBIAN"
