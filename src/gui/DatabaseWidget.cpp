@@ -164,7 +164,16 @@ DatabaseWidget::DatabaseWidget(QSharedPointer<Database> db, QWidget* parent)
     m_mainSplitter->setSizes({1, 1});
 #endif
 
+#ifdef PROAIRETOS_PASSWORDS
+    m_previewSplitter->setOrientation(Qt::Horizontal);
+    m_previewSplitter->setHandleWidth(5);
+    mainLayout->setContentsMargins(8, 8, 8, 8);
+    mainLayout->setSpacing(8);
+    m_groupView->setMinimumWidth(150);
+    m_entryView->setMinimumWidth(220);
+#else
     m_previewSplitter->setOrientation(Qt::Vertical);
+#endif
     m_previewSplitter->setChildrenCollapsible(true);
 
     m_groupView->setObjectName("groupView");
@@ -192,8 +201,14 @@ DatabaseWidget::DatabaseWidget(QSharedPointer<Database> db, QWidget* parent)
     m_previewSplitter->addWidget(m_entryView);
     m_previewSplitter->addWidget(m_previewView);
     m_previewSplitter->setStretchFactor(0, 100);
+#ifdef PROAIRETOS_PASSWORDS
+    m_previewSplitter->setStretchFactor(0, 1);
+    m_previewSplitter->setStretchFactor(1, 1);
+    m_previewSplitter->setSizes({320, 460});
+#else
     m_previewSplitter->setStretchFactor(1, 0);
     m_previewSplitter->setSizes({1, 1});
+#endif
 
     m_editEntryWidget->setObjectName("editEntryWidget");
     m_historyEditEntryWidget->setObjectName("editEntryHistoryWidget");
@@ -407,7 +422,11 @@ void DatabaseWidget::setSplitterSizes(const QHash<Config::ConfigKey, QList<int>>
             break;
         case Config::GUI_PreviewSplitterState:
             if (value.size() < 2) {
+#ifdef PROAIRETOS_PASSWORDS
+                value = QList({static_cast<int>(width() * 0.35), static_cast<int>(width() * 0.45)});
+#else
                 value = QList({static_cast<int>(height() * 0.8), static_cast<int>(height() * 0.2)});
+#endif
             }
             m_previewSplitter->setSizes(value);
             break;
