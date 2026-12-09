@@ -1,3 +1,9 @@
+# ProairetOS Passwords
+
+Development fork of [KeePassXC](https://github.com/keepassxreboot/keepassxc), for a native ProairetOS password manager. This is not an official KeePassXC release. The upstream license notices, copyright, and source are retained. This development snapshot is not yet a release for real credentials. See [integration plan](docs/PROAIRETOS_PASSWORDS.md).
+
+## Upstream project documentation
+
 # <img src="https://keepassxc.org/assets/img/keepassxc.svg" width="40" height="40"/> KeePassXC
 
 [![OpenSSF Best Practices](https://bestpractices.coreinfrastructure.org/projects/6326/badge)](https://bestpractices.coreinfrastructure.org/projects/6326)
