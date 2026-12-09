@@ -54,6 +54,10 @@ DatabaseOpenWidget::DatabaseOpenWidget(QWidget* parent)
 {
     m_ui->setupUi(this);
 #ifdef PROAIRETOS_PASSWORDS
+    m_ui->centralStack->setMinimumWidth(420);
+    m_ui->labelHeadline->setText(tr("Unlock vault"));
+#endif
+#ifdef PROAIRETOS_PASSWORDS
     m_ui->formContainer->setMinimumWidth(360);
     m_ui->verticalLayout_6->setContentsMargins(24, 22, 24, 22);
     m_ui->verticalLayout_6->setSpacing(12);
@@ -257,7 +261,12 @@ void DatabaseOpenWidget::load(const QString& filename)
     m_ui->fileNameLabel->setRawText(m_filename);
 
     // Set the public name if defined
+#ifdef PROAIRETOS_PASSWORDS
+    auto label = tr("Unlock vault");
+    setAccessibleName(tr("Unlock vault"));
+#else
     auto label = tr("Unlock KeePassXC Database");
+#endif
     if (!m_db->publicName().isEmpty()) {
         label.append(QString(": %1").arg(m_db->publicName()));
     }
