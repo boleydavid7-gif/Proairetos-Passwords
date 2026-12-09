@@ -30,7 +30,19 @@ WelcomeWidget::WelcomeWidget(QWidget* parent)
 {
     m_ui->setupUi(this);
 
+#ifdef PROAIRETOS_PASSWORDS
+    m_ui->welcomeLabel->setText(tr("Passwords"));
+    m_ui->startLabel->setText(tr("Keep your passwords safe in an encrypted vault."));
+    m_ui->buttonNewDatabase->setText(tr("Create vault"));
+    m_ui->buttonOpenDatabase->setText(tr("Open vault"));
+    m_ui->buttonImport->setText(tr("Import"));
+    m_ui->recentLabel->setText(tr("Recent vaults"));
+    m_ui->recentListWidget->setAccessibleName(tr("Recent vaults"));
+    for (auto* button : {m_ui->buttonNewDatabase, m_ui->buttonOpenDatabase, m_ui->buttonImport})
+        button->setMinimumHeight(40);
+#else
     m_ui->welcomeLabel->setText(tr("Welcome to KeePassXC %1").arg(KEEPASSXC_VERSION));
+#endif
     QFont welcomeLabelFont = m_ui->welcomeLabel->font();
     welcomeLabelFont.setBold(true);
     welcomeLabelFont.setPointSize(welcomeLabelFont.pointSize() + 4);
