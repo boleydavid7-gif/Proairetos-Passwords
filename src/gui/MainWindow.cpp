@@ -90,6 +90,11 @@ MainWindow::MainWindow()
     g_MainWindow = this;
 
     m_ui->setupUi(this);
+#ifdef PROAIRETOS_PASSWORDS
+    m_ui->actionEntryNew->setText(tr("New password"));
+    m_ui->actionEntryNew->setToolTip(tr("Create a password entry"));
+    m_ui->actionReports->setText(tr("Password health"));
+#endif
 
 #ifdef Q_OS_MACOS
     macUtils()->configureWindowAndHelpMenus(this, m_ui->menuHelp);

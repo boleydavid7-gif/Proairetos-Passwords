@@ -30,3 +30,7 @@ Base: upstream KeePassXC development commit 2bc4c186808a877226d3ec5bc1ed247d0dcc
 ## Consolidated native pass — development implementation
 
 The opt-in `PROAIRETOS_PASSWORDS` build separates Linux config/state paths, instance socket and main-window service, disables shared browser/keyring/SSH/network features pending review, and stages upstream files in a private /opt prefix. A local Ubuntu 26.04 amd64 packaging script and branded launcher/icon are provided. Build, test, co-installation, stable baseline and full visual redesign remain release gates.
+
+## Native visual pass
+
+The isolated build now applies a Lamplight-inspired ink/light palette, blue-green selection, more generous sidebar rows, refined entry pane and toolbar, and a quick-access section using existing validated searches. Classic Qt styling remains available. All original actions and security-sensitive views are preserved. No custom search or cryptographic logic has been added. System accent synchronization, passkey navigation (browser disabled in this build), visual inspection and complete accessibility verification remain outstanding.

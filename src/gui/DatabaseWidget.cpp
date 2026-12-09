@@ -119,7 +119,11 @@ DatabaseWidget::DatabaseWidget(QSharedPointer<Database> db, QWidget* parent)
 
     auto tagsWidget = new QWidget();
     auto tagsLayout = new QVBoxLayout();
+#ifdef PROAIRETOS_PASSWORDS
+    auto tagsTitle = new QLabel(tr("Quick access"));
+#else
     auto tagsTitle = new QLabel(tr("Searches and Tags"));
+#endif
     tagsTitle->setProperty("title", true);
     tagsWidget->setObjectName("tagWidget");
     tagsWidget->setLayout(tagsLayout);
@@ -151,7 +155,14 @@ DatabaseWidget::DatabaseWidget(QSharedPointer<Database> db, QWidget* parent)
     m_mainSplitter->addWidget(rightHandSideWidget);
     m_mainSplitter->setStretchFactor(0, 0);
     m_mainSplitter->setStretchFactor(1, 100);
+#ifdef PROAIRETOS_PASSWORDS
+    m_mainSplitter->setSizes({240, 720});
+    m_mainSplitter->setHandleWidth(5);
+    m_groupSplitter->setHandleWidth(5);
+    m_groupSplitter->setSizes({180, 260});
+#else
     m_mainSplitter->setSizes({1, 1});
+#endif
 
     m_previewSplitter->setOrientation(Qt::Vertical);
     m_previewSplitter->setChildrenCollapsible(true);

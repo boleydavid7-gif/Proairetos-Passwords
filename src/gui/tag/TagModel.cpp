@@ -28,10 +28,18 @@
 TagModel::TagModel(QObject* parent)
     : QAbstractListModel(parent)
 {
+#ifdef PROAIRETOS_PASSWORDS
+    m_defaultSearches << qMakePair(tr("Clear Search"), QString(""))
+                      << qMakePair(tr("All passwords"), QString("*"))
+                      << qMakePair(tr("Expired passwords"), QString("is:expired"))
+                      << qMakePair(tr("Weak passwords"), QString("is:weak"))
+                      << qMakePair(tr("Verification codes"), QString("has:totp"));
+#else
     m_defaultSearches << qMakePair(tr("Clear Search"), QString("")) << qMakePair(tr("All Entries"), QString("*"))
                       << qMakePair(tr("Expired"), QString("is:expired"))
                       << qMakePair(tr("Weak Passwords"), QString("is:weak"))
                       << qMakePair(tr("TOTP Entries"), QString("has:totp"));
+#endif
 }
 
 TagModel::~TagModel() = default;

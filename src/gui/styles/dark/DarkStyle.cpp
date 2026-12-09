@@ -97,6 +97,30 @@ QPalette DarkStyle::standardPalette() const
     palette.setColor(QPalette::All, QPalette::LinkVisited, QRgb(0x75B875));
     palette.setColor(QPalette::Disabled, QPalette::LinkVisited, QRgb(0x77A677));
 
+#ifdef PROAIRETOS_PASSWORDS
+    palette.setColor(QPalette::Active, QPalette::Window, QRgb(0x172332));
+    palette.setColor(QPalette::Inactive, QPalette::Window, QRgb(0x172332));
+    palette.setColor(QPalette::Active, QPalette::Base, QRgb(0x101B28));
+    palette.setColor(QPalette::Inactive, QPalette::Base, QRgb(0x101B28));
+    palette.setColor(QPalette::Active, QPalette::AlternateBase, QRgb(0x142130));
+    palette.setColor(QPalette::Inactive, QPalette::AlternateBase, QRgb(0x142130));
+    palette.setColor(QPalette::Active, QPalette::Button, QRgb(0x253548));
+    palette.setColor(QPalette::Inactive, QPalette::Button, QRgb(0x253548));
+    palette.setColor(QPalette::Active, QPalette::Text, QRgb(0xE5EDF5));
+    palette.setColor(QPalette::Inactive, QPalette::Text, QRgb(0xE5EDF5));
+    palette.setColor(QPalette::Active, QPalette::WindowText, QRgb(0xE5EDF5));
+    palette.setColor(QPalette::Inactive, QPalette::WindowText, QRgb(0xE5EDF5));
+    palette.setColor(QPalette::Active, QPalette::Highlight, QRgb(0x286780));
+    palette.setColor(QPalette::Inactive, QPalette::Highlight, QRgb(0x286780));
+    palette.setColor(QPalette::Active, QPalette::HighlightedText, QRgb(0xFFFFFF));
+    palette.setColor(QPalette::Inactive, QPalette::HighlightedText, QRgb(0xFFFFFF));
+    palette.setColor(QPalette::Active, QPalette::Link, QRgb(0x91D6EA));
+    palette.setColor(QPalette::Inactive, QPalette::Link, QRgb(0x91D6EA));
+    palette.setColor(QPalette::Active, QPalette::ToolTipBase, QRgb(0x30465C));
+    palette.setColor(QPalette::Inactive, QPalette::ToolTipBase, QRgb(0x30465C));
+    palette.setColor(QPalette::Active, QPalette::ToolTipText, QRgb(0xF1F6FA));
+    palette.setColor(QPalette::Inactive, QPalette::ToolTipText, QRgb(0xF1F6FA));
+#endif
     return palette;
 }
 
@@ -104,7 +128,34 @@ QString DarkStyle::getAppStyleSheet() const
 {
     QFile extStylesheetFile(QStringLiteral(":/styles/dark/darkstyle.qss"));
     if (extStylesheetFile.open(QIODevice::ReadOnly | QIODevice::Text)) {
-        return extStylesheetFile.readAll();
+        auto stylesheet = QString::fromUtf8(extStylesheetFile.readAll());
+#ifdef PROAIRETOS_PASSWORDS
+        stylesheet += QStringLiteral(R"qss(
+DatabaseWidget, DatabaseWidget #groupView, DatabaseWidget #tagView {
+    background: palette(window);
+}
+DatabaseWidget #groupView::item, DatabaseWidget #tagView::item {
+    min-height: 27px; padding: 3px 6px; margin: 1px 3px; border-radius: 5px;
+}
+DatabaseWidget #groupView::item:selected, DatabaseWidget #tagView::item:selected {
+    background: palette(highlight); color: palette(highlighted-text);
+}
+DatabaseWidget #groupView::item:hover:!selected, DatabaseWidget #tagView::item:hover:!selected {
+    background: palette(alternate-base);
+}
+DatabaseWidget #entryView { background: palette(base); border: 1px solid palette(mid); border-radius: 7px; }
+DatabaseWidget #entryView::item { padding: 4px; }
+DatabaseWidget #previewWidget { border-top: 1px solid palette(mid); }
+QToolBar#toolBar { spacing: 5px; padding: 5px; border: none; }
+QToolBar#toolBar QToolButton { padding: 5px; border-radius: 5px; }
+QToolBar#toolBar QToolButton:hover { background: palette(button); }
+QLineEdit#searchEdit { min-height: 25px; border-radius: 6px; padding: 3px 6px; }
+QPushButton:default:hover, QPushButton:checked:hover { background: palette(highlight); }
+QToolTip { color: palette(tool-tip-text); background: palette(tool-tip-base); padding: 6px; }
+QGroupBox::title { color: palette(link); }
+)qss");
+#endif
+        return stylesheet;
     }
     qWarning("Failed to load dark theme stylesheet.");
     return {};
@@ -127,6 +178,10 @@ void DarkStyle::polish(QWidget* widget)
         palette.setColor(QPalette::Disabled, QPalette::Window, QRgb(0x3A3A3B));
 #endif
 
+#ifdef PROAIRETOS_PASSWORDS
+        palette.setColor(QPalette::Active, QPalette::Window, QRgb(0x172332));
+        palette.setColor(QPalette::Inactive, QPalette::Window, QRgb(0x172332));
+#endif
         widget->setPalette(palette);
     }
 }
