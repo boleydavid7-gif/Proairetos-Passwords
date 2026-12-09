@@ -1,3 +1,11 @@
+# ProairetOS Passwords
+
+An independent GPL-licensed fork of KeePassXC for the ProairetOS desktop. This project is not an official KeePassXC release. Development builds are not intended for production credentials until validated.
+
+The goal is a native Lamplight interface over the existing KDBX vault, authentication, and browser integration. Ubuntu's system keyring remains separate. See [ProairetOS development notes](PROAIRETOS.md).
+
+---
+
 # <img src="https://keepassxc.org/assets/img/keepassxc.svg" width="40" height="40"/> KeePassXC
 
 [![OpenSSF Best Practices](https://bestpractices.coreinfrastructure.org/projects/6326/badge)](https://bestpractices.coreinfrastructure.org/projects/6326)
