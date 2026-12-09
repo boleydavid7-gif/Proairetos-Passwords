@@ -26,6 +26,10 @@
 #include "gui/osutils/OSUtils.h"
 #include "gui/styles/dark/DarkStyle.h"
 #include "gui/styles/light/LightStyle.h"
+#ifdef PROAIRETOS_PASSWORDS
+#include "gui/styles/ProairetosPalette.h"
+#include <QTimer>
+#endif
 
 #include <QFileInfo>
 #include <QFileOpenEvent>
@@ -172,6 +176,11 @@ void Application::applyTheme()
     auto appTheme = config()->get(Config::GUI_ApplicationTheme).toString();
     if (appTheme == "auto") {
         appTheme = osUtils->isDarkMode() ? "dark" : "light";
+#ifdef PROAIRETOS_PASSWORDS
+        const auto theme = ProairetosPalette::theme();
+        if (theme.value("dark").isBool())
+            appTheme = theme.value("dark").toBool() ? "dark" : "light";
+#endif
 #ifdef Q_OS_WIN
         if (winUtils()->isHighContrastMode()) {
             appTheme = "classic";
@@ -204,6 +213,23 @@ void Application::applyTheme()
         }
     }
     applyFontSize();
+#ifdef PROAIRETOS_PASSWORDS
+    // Only refresh when the appearance file changes. The native vault remains untouched.
+    static QTimer* themeTimer = nullptr;
+    if (!themeTimer && !qEnvironmentVariableIsEmpty("PROAIRETOS_LABWC_DIR")) {
+        themeTimer = new QTimer(this);
+        themeTimer->setInterval(2000);
+        connect(themeTimer, &QTimer::timeout, this, [this, last = ProairetosPalette::read()]() mutable {
+            const auto next = ProairetosPalette::read();
+            if (next != last) {
+                last = next;
+                if (config()->get(Config::GUI_ApplicationTheme).toString() != "classic")
+                    applyTheme();
+            }
+        });
+        themeTimer->start();
+    }
+#endif
 }
 
 void Application::applyFontSize()

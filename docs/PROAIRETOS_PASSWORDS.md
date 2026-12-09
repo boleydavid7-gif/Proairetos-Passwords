@@ -34,3 +34,7 @@ The opt-in `PROAIRETOS_PASSWORDS` build separates Linux config/state paths, inst
 ## Native visual pass
 
 The isolated build now applies a Lamplight-inspired ink/light palette, blue-green selection, more generous sidebar rows, refined entry pane and toolbar, and a quick-access section using existing validated searches. Classic Qt styling remains available. All original actions and security-sensitive views are preserved. No custom search or cryptographic logic has been added. System accent synchronization, passkey navigation (browser disabled in this build), visual inspection and complete accessibility verification remain outstanding.
+
+## Native visual refinement
+
+The optional isolated build reads the same bounded appearance-only JSON file as the ProairetOS terminal. Auto theme follows the session's dark/light setting; explicit light/dark choices are respected. Validated accent colors are applied with contrast-selected foregrounds; invalid data falls back to the native palette. The unlock form, entry preview, accessibility names and editor spacing are refined without changing unlock, masking or save behavior. Live refresh and layouts still require runtime testing.

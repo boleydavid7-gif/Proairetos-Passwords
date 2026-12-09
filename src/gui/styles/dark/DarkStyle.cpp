@@ -16,6 +16,9 @@
  */
 
 #include "DarkStyle.h"
+#ifdef PROAIRETOS_PASSWORDS
+#include "../ProairetosPalette.h"
+#endif
 
 #include <QDialog>
 #include <QFile>
@@ -120,6 +123,7 @@ QPalette DarkStyle::standardPalette() const
     palette.setColor(QPalette::Inactive, QPalette::ToolTipBase, QRgb(0x30465C));
     palette.setColor(QPalette::Active, QPalette::ToolTipText, QRgb(0xF1F6FA));
     palette.setColor(QPalette::Inactive, QPalette::ToolTipText, QRgb(0xF1F6FA));
+    ProairetosPalette::apply(palette, true);
 #endif
     return palette;
 }
@@ -153,6 +157,21 @@ QLineEdit#searchEdit { min-height: 25px; border-radius: 6px; padding: 3px 6px; }
 QPushButton:default:hover, QPushButton:checked:hover { background: palette(highlight); }
 QToolTip { color: palette(tool-tip-text); background: palette(tool-tip-base); padding: 6px; }
 QGroupBox::title { color: palette(link); }
+DatabaseOpenWidget #centralStack {
+    background: palette(base); border: 1px solid palette(mid); border-radius: 10px;
+}
+DatabaseOpenWidget #labelHeadline { color: palette(window-text); }
+DatabaseOpenWidget #fileNameLabel { color: palette(window-text); }
+DatabaseOpenWidget #centralStack QLineEdit, EditEntryWidget QLineEdit {
+    min-height: 26px; border-radius: 5px; padding: 3px 6px;
+}
+DatabaseOpenWidget QDialogButtonBox QPushButton { min-height: 28px; min-width: 88px; }
+EntryPreviewWidget #entryTitleLabel { font-weight: 600; }
+EntryPreviewWidget QToolButton { padding: 4px; border-radius: 5px; }
+EntryPreviewWidget QToolButton:hover { background: palette(button); }
+EntryPreviewWidget QTabBar::tab { padding: 7px 12px; }
+EntryPreviewWidget QTabBar::tab:selected { border-bottom: 2px solid palette(highlight); }
+EditEntryWidget QComboBox { min-height: 28px; }
 )qss");
 #endif
         return stylesheet;

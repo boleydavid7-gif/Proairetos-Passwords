@@ -45,6 +45,15 @@ EntryPreviewWidget::EntryPreviewWidget(QWidget* parent)
     , m_selectedTabGroup(0)
 {
     m_ui->setupUi(this);
+#ifdef PROAIRETOS_PASSWORDS
+    m_ui->verticalLayout_7->setContentsMargins(12, 10, 12, 10);
+    m_ui->gridLayout->setHorizontalSpacing(12);
+    m_ui->gridLayout->setVerticalSpacing(10);
+    m_ui->toggleUsernameButton->setAccessibleName(tr("Show or hide username"));
+    m_ui->togglePasswordButton->setAccessibleName(tr("Show or hide password"));
+    m_ui->toggleEntryNotesButton->setAccessibleName(tr("Show or hide notes"));
+    m_ui->entryTotpButton->setAccessibleName(tr("Show or hide verification code"));
+#endif
 
     // Entry
     m_ui->entryTotpButton->setIcon(icons()->icon("totp"));

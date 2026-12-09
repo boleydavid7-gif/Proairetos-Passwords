@@ -238,7 +238,15 @@ QWidget* EditEntryWidget::widgetForPage(Page page) const
 void EditEntryWidget::setupMain()
 {
     m_mainUi->setupUi(m_mainWidget);
+#ifdef PROAIRETOS_PASSWORDS
+    addPage(tr("Password details"), icons()->icon("document-edit"), m_mainWidget);
+    if (auto* layout = m_mainWidget->layout()) {
+        layout->setContentsMargins(18, 16, 18, 16);
+        layout->setSpacing(10);
+    }
+#else
     addPage(tr("Entry"), icons()->icon("document-edit"), m_mainWidget);
+#endif
 
     // Disable mouse wheel grab when scrolling
     m_mainUi->usernameComboBox->installEventFilter(new MouseWheelEventFilter(this));

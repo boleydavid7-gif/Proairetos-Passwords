@@ -53,6 +53,12 @@ DatabaseOpenWidget::DatabaseOpenWidget(QWidget* parent)
     , m_deviceListener(new DeviceListener(this))
 {
     m_ui->setupUi(this);
+#ifdef PROAIRETOS_PASSWORDS
+    m_ui->formContainer->setMinimumWidth(360);
+    m_ui->verticalLayout_6->setContentsMargins(24, 22, 24, 22);
+    m_ui->verticalLayout_6->setSpacing(12);
+    m_ui->enterPasswordComponentLayout->setSpacing(8);
+#endif
 
     m_ui->messageWidget->setHidden(true);
 
