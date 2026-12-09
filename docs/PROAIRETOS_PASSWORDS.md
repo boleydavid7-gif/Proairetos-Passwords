@@ -26,3 +26,7 @@ Base: upstream KeePassXC development commit 2bc4c186808a877226d3ec5bc1ed247d0dcc
 ## Release gates
 - Stable upstream baseline, dependency audit, test results, independent review of security-sensitive changes, update channel and signed packages.
 - Upstream compatibility and isolated-install tests before publishing.
+
+## Consolidated native pass — development implementation
+
+The opt-in `PROAIRETOS_PASSWORDS` build separates Linux config/state paths, instance socket and main-window service, disables shared browser/keyring/SSH/network features pending review, and stages upstream files in a private /opt prefix. A local Ubuntu 26.04 amd64 packaging script and branded launcher/icon are provided. Build, test, co-installation, stable baseline and full visual redesign remain release gates.

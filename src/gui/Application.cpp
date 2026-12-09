@@ -66,7 +66,11 @@ Application::Application(int& argc, char** argv)
 #endif
 
     // Build identifier
+#ifdef PROAIRETOS_PASSWORDS
+    auto identifier = QStringLiteral("proairetos-passwords");
+#else
     auto identifier = QStringLiteral("keepassxc");
+#endif
     auto username = Tools::cleanUsername();
     if (!username.isEmpty()) {
         identifier += QChar('-') + username;

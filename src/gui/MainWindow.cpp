@@ -99,7 +99,11 @@ MainWindow::MainWindow()
     new MainWindowAdaptor(this);
     QDBusConnection dbus = QDBusConnection::sessionBus();
     dbus.registerObject("/keepassxc", this);
+#ifdef PROAIRETOS_PASSWORDS
+    dbus.registerService("org.proairetos.Passwords.MainWindow");
+#else
     dbus.registerService("org.keepassxc.KeePassXC.MainWindow");
+#endif
 #endif
 
     setAcceptDrops(true);

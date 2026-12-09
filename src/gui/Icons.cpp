@@ -62,6 +62,12 @@ QString Icons::applicationIconName()
 
 QIcon Icons::applicationIcon()
 {
+#ifdef PROAIRETOS_PASSWORDS
+    const QIcon branded("/usr/share/icons/hicolor/scalable/apps/org.proairetos.Passwords.svg");
+    if (!branded.isNull()) {
+        return branded;
+    }
+#endif
     return icon(applicationIconName(), false);
 }
 

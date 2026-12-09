@@ -38,6 +38,10 @@ include(CheckCXXCompilerFlag)
 include(CheckCXXSourceCompiles)
 
 # Build Scope
+option(PROAIRETOS_PASSWORDS "Build isolated ProairetOS development edition" OFF)
+if(PROAIRETOS_PASSWORDS)
+    add_compile_definitions(PROAIRETOS_PASSWORDS)
+endif()
 option(WITH_TESTS "Enable building of unit tests" ON)
 option(WITH_GUI_TESTS "Enable building of GUI tests" OFF)
 option(WITH_WARN_DEPRECATED "Development only: warn about deprecated methods, including Qt." OFF)
@@ -65,6 +69,15 @@ endif()
 option(KPXC_FEATURE_NETWORK "Include code that reaches out to external networks (e.g. downloading icons)" ON)
 option(KPXC_FEATURE_UPDATES "Include automatic update checks; disable for managed distributions" ON)
 option(KPXC_FEATURE_DOCS "Build offline documentation; requires asciidoctor tool" ON)
+
+# Until native messaging and keyring isolation are verified, do not enable shared services.
+if(PROAIRETOS_PASSWORDS)
+    set(KPXC_FEATURE_BROWSER OFF)
+    set(KPXC_FEATURE_SSHAGENT OFF)
+    set(KPXC_FEATURE_FDOSECRETS OFF)
+    set(KPXC_FEATURE_NETWORK OFF)
+    set(KPXC_FEATURE_UPDATES OFF)
+endif()
 
 # Reconcile update feature with overall network feature
 if(NOT KPXC_FEATURE_NETWORK AND KPXC_FEATURE_UPDATES)

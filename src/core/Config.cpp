@@ -550,7 +550,7 @@ void Config::init(const QString& configFileName, const QString& localConfigFileN
         QDir().rmdir(QFileInfo(localConfigFileName).absolutePath());
     }
 
-#if defined(Q_OS_LINUX)
+#if defined(Q_OS_LINUX) && !defined(PROAIRETOS_PASSWORDS)
     // Upgrade from previous KeePassXC version which stores its config
     // in ~/.cache on Linux instead of ~/.local/state.
     // Move file to correct location before continuing.
@@ -604,7 +604,11 @@ QPair<QString, QString> Config::defaultConfigFiles()
     localConfigPath = QStandardPaths::writableLocation(QStandardPaths::CacheLocation);
 #else
     // On case-sensitive Operating Systems, force use of lowercase app directories
+#ifdef PROAIRETOS_PASSWORDS
+    configPath = QStandardPaths::writableLocation(QStandardPaths::GenericConfigLocation) + "/proairetos-passwords";
+#else
     configPath = QStandardPaths::writableLocation(QStandardPaths::GenericConfigLocation) + "/keepassxc";
+#endif
     // Qt does not support XDG_STATE_HOME yet, change this once XDG_STATE_HOME is added
     // TODO: Replace with QStandardPaths::StateLocation when we move to Qt 6.7 as min version (Ubuntu Resolute).
     QString xdgStateHome = QFile::decodeName(qgetenv("XDG_STATE_HOME"));
@@ -615,7 +619,11 @@ QPair<QString, QString> Config::defaultConfigFiles()
         xdgStateHome = QDir::homePath() + "/.local/state";
     }
 
+#ifdef PROAIRETOS_PASSWORDS
+    localConfigPath = xdgStateHome + "/proairetos-passwords";
+#else
     localConfigPath = xdgStateHome + "/keepassxc";
+#endif
 #endif
 
     QString suffix;
@@ -628,8 +636,13 @@ QPair<QString, QString> Config::defaultConfigFiles()
 
     // Allow overriding the default location with env vars
     const auto& env = QProcessEnvironment::systemEnvironment();
+#ifdef PROAIRETOS_PASSWORDS
+    configPath = env.value("PROAIRETOS_PASSWORDS_CONFIG", configPath);
+    localConfigPath = env.value("PROAIRETOS_PASSWORDS_CONFIG_LOCAL", localConfigPath);
+#else
     configPath = env.value("KPXC_CONFIG", configPath);
     localConfigPath = env.value("KPXC_CONFIG_LOCAL", localConfigPath);
+#endif
 
     return {QDir::toNativeSeparators(configPath), QDir::toNativeSeparators(localConfigPath)};
 }

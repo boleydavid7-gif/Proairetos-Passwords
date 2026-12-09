@@ -63,16 +63,29 @@ int main(int argc, char** argv)
 
     QApplication::setAttribute(Qt::AA_EnableHighDpiScaling);
     QGuiApplication::setAttribute(Qt::AA_UseHighDpiPixmaps);
+#ifdef PROAIRETOS_PASSWORDS
+    QGuiApplication::setDesktopFileName("org.proairetos.Passwords");
+#else
     QGuiApplication::setDesktopFileName("org.keepassxc.KeePassXC");
+#endif
 #if defined(Q_OS_WIN)
     QGuiApplication::setHighDpiScaleFactorRoundingPolicy(Qt::HighDpiScaleFactorRoundingPolicy::PassThrough);
 #endif
     Application app(argc, argv);
     // don't set organizationName as that changes the return value of
     // QStandardPaths::writableLocation(QDesktopServices::DataLocation)
+#ifdef PROAIRETOS_PASSWORDS
+    Application::setApplicationName("ProairetosPasswords");
+    Application::setApplicationDisplayName("ProairetOS Passwords");
+#else
     Application::setApplicationName("KeePassXC");
+#endif
     Application::setApplicationVersion(KEEPASSXC_VERSION);
+#ifdef PROAIRETOS_PASSWORDS
+    app.setProperty("KPXC_QUALIFIED_APPNAME", "org.proairetos.Passwords");
+#else
     app.setProperty("KPXC_QUALIFIED_APPNAME", "org.keepassxc.KeePassXC");
+#endif
 
     // HACK: Prevent long-running threads from deadlocking the program with only 1 CPU
     // See https://github.com/keepassxreboot/keepassxc/issues/10391
